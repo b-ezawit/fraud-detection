@@ -1,0 +1,32 @@
+name: Fraud Detection Unit Tests
+
+on:
+  push:
+    branches:
+      - '**'      # Matches every branch (main, dev, feature/*, etc.)
+  pull_request:
+    branches:
+      - '**'
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout Code
+      uses: actions/checkout@v4
+
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-numeric: '3.10'
+        cache: 'pip' # Automated caching for speed
+
+    - name: Install Dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+
+    - name: Run Unit Tests with Pytest
+      run: |
+        pytest tests/
