@@ -1,6 +1,5 @@
 
 
-```markdown
 # Comprehensive Fraud Detection Pipeline for E-Commerce and Banking
 
 An end-to-end machine learning and data engineering framework built to detect fraudulent patterns across two distinct transaction streams: an E-Commerce system with geospatial constraints and a highly imbalanced Bank Credit Card transaction pool.
